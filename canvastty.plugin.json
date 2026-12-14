@@ -1,0 +1,82 @@
+{
+  "apiVersion": 2,
+  "id": "sky-panel",
+  "name": "Sky Panel",
+  "version": "1.0.0",
+  "description": "Sky 4.9.2 for Codex on macOS. Switch using a new card. Local MCP status only.",
+  "permissions": [
+    "cards:decorate",
+    "sessions:events",
+    "sessions:launch",
+    "launch:contribute"
+  ],
+  "services": [
+    {
+      "id": "panel",
+      "title": "Sky Panel",
+      "entry": "panel.mjs",
+      "launch": {
+        "appliesTo": [
+          "codex"
+        ],
+        "fields": [
+          {
+            "key": "mode",
+            "label": "Sky",
+            "kind": "select",
+            "default": "solo",
+            "options": [
+              {
+                "value": "solo",
+                "label": "Solo"
+              },
+              {
+                "value": "sky",
+                "label": "Sky 4.9.2"
+              }
+            ]
+          }
+        ]
+      },
+      "cardActions": [
+        {
+          "title": "Sky · Статус",
+          "id": "status",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "title": "Sky · Включить в новой карточке",
+          "id": "enable",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "title": "Sky · Выключить в новой карточке",
+          "id": "disable",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "contributions": []
+}
