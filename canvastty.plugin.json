@@ -2,13 +2,14 @@
   "apiVersion": 2,
   "id": "sky-panel",
   "name": "Sky Panel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Sky 4.9.2 for Codex on macOS. Switch using a new card. Local MCP status only.",
   "permissions": [
     "cards:decorate",
     "sessions:events",
     "sessions:launch",
-    "launch:contribute"
+    "launch:contribute",
+    "limits:read"
   ],
   "services": [
     {
@@ -35,6 +36,12 @@
                 "label": "Sky 4.9.2"
               }
             ]
+          },
+          {
+            "key": "count",
+            "label": "Локально считать токены Codex по журналу этой сессии",
+            "kind": "boolean",
+            "default": false
           }
         ]
       },
@@ -66,6 +73,42 @@
         {
           "title": "Sky · Выключить в новой карточке",
           "id": "disable",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "id": "stats",
+          "title": "Sky · Токены и лимиты",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "id": "days",
+          "title": "Sky · Последние 7 дней",
+          "when": {
+            "providers": [
+              "codex"
+            ],
+            "roles": [
+              "agent"
+            ]
+          }
+        },
+        {
+          "id": "jobs",
+          "title": "Sky · Последние задания",
           "when": {
             "providers": [
               "codex"
